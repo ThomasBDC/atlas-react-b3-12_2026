@@ -11,11 +11,18 @@ import { communes } from './data/communes';
 function App() {
   const [favorites, setFavorites] = useState([]);
   const [trips, setTrips] = useState([]);
+  const [stats, setStats] = useState({ population: 0 });
+  const favoriteCommunes = communes.filter(c => favorites.includes(c.code));
 
   useEffect(() =>{
     document.title = `Atlas - ${favorites.length} favoris`
     console.log("effect appelé")
   }, [favorites])
+
+  let favoritePopulation = 0;
+  favoriteCommunes.forEach(c => {
+    favoritePopulation += c.population;
+  });
 
   function toggleFavorite(code) {
     setFavorites((prev) =>
@@ -41,7 +48,9 @@ function App() {
 
   return (
     <>
-      <Header titre="Atlas des communes" sousTitre="3 communes pour commencer" countFavorites={favorites.length} />
+      <Header titre="Atlas des communes" 
+      sousTitre={`Population cumulée des favoris : ${favoritePopulation.toLocaleString('fr-FR')} habitants`}
+      countFavorites={favorites.length} />
       <main>
         <CommuneGrid>
           {communes.map((commune) => (
