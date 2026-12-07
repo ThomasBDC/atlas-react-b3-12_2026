@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { regions } from '../../../data/communes';
+import { communes } from '../../../data/communes';
 
-const EMPTY_FORM = { commune: '', region: 'Bretagne', year: new Date().getFullYear(), again: false };
+const EMPTY_FORM = { communeCode: '', year: new Date().getFullYear(), again: false };
 
 function TravelForm({ onAdd }) {
   // Un seul state objet pour tout le formulaire
@@ -16,26 +16,22 @@ function TravelForm({ onAdd }) {
     event.preventDefault(); // pas de rechargement de la page
     onAdd({
       id: crypto.randomUUID(),
-      commune: form.commune.trim(),
-      region: form.region,
+      communeCode: form.communeCode, // lien vers la commune affichée
       year: Number(form.year), // un input renvoie toujours une chaîne
       again: form.again,
     });
     setForm(EMPTY_FORM); // le formulaire se vide
   }
 
-  const isValid = form.commune.trim() !== '';
+  const isValid = form.communeCode !== '';
 
   return (
     <form className="travel-form" onSubmit={handleSubmit}>
-      <label htmlFor="commune">Commune visitée</label>
-      <input id="commune" name="commune" type="text" placeholder="ex. Saint-Malo"
-        value={form.commune} onChange={handleChange} />
-
-      <label htmlFor="region">Région</label>
-      <select id="region" name="region" value={form.region} onChange={handleChange}>
-        {regions.map((region) => (
-          <option key={region} value={region}>{region}</option>
+      <label htmlFor="communeCode">Commune visitée</label>
+      <select id="communeCode" name="communeCode" value={form.communeCode} onChange={handleChange}>
+        <option value="">— Choisir une commune —</option>
+        {communes.map((c) => (
+          <option key={c.code} value={c.code}>{c.nom} ({c.region})</option>
         ))}
       </select>
 

@@ -46,6 +46,7 @@ function App() {
                         region={commune.region} population={commune.population}
                         isFavorite={favorites.includes(commune.code)}
                         onToggleFavorite={() => {toggleFavorite(commune.code)}}
+                        visitYears={trips.filter((t) => t.communeCode === commune.code).map((t) => t.year)}
                         />
           ))}
         </CommuneGrid>
