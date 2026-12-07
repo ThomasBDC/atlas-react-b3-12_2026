@@ -19,3 +19,32 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
 }
+
+/* Séquence 2 : bouton favori */
+.card {
+  position: relative;
+}
+
+.card-dep {
+  padding-right: 64px;
+}
+
+.fav {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+  color: #9aa7a9;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.fav-on {
+  color: #c98a00;
+}
