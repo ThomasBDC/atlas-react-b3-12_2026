@@ -1,0 +1,10 @@
+/* Séquence 2 : compteur de favoris dans le header */
+.fav-count {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  font-weight: 600;
+}

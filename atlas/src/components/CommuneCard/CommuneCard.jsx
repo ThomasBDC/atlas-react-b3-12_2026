@@ -1,8 +1,7 @@
 import './CommuneCard.css';
 import { useState } from 'react';
 
-function CommuneCard({ nom, departement, codeDepartement, region, population }) {
-  const [isFavorite, setIsFavorite] = useState(false);
+function CommuneCard({ nom, departement, codeDepartement, region, population, isFavorite, onToggleFavorite }) {
 
   return (
     <article className="card">
@@ -13,7 +12,7 @@ function CommuneCard({ nom, departement, codeDepartement, region, population }) 
       <button
         type="button"
         className={isFavorite ? 'fav fav-on' : 'fav'}
-        onClick={() => {setIsFavorite(!isFavorite)}}
+        onClick={onToggleFavorite}
       >
         {isFavorite ? '★' : '☆'}
       </button>
