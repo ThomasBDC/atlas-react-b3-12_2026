@@ -3,12 +3,29 @@ import './App.css'
 import CommuneGrid from './components/CommuneGrid/CommuneGrid';
 import Header from './components/Header/Header';
 import CommuneCard from './components/CommuneCard/CommuneCard';
+import TravelForm from './components/Travel/TravelForm/TravelForm';
+import TravelList from './components/Travel/TravelList/TravelList';
 import { communes } from './data/communes';
 
 
 function App() {
   const [favorites, setFavorites] = useState([]);
+  const [trips, setTrips] = useState([]);
 
+  function toggleFavorite(code) {
+    setFavorites((prev) =>
+      prev.includes(code) ? prev.filter((c) => c !== code) : [...prev, code]
+    );
+  }
+
+  function addTrip(trip) {
+    setTrips((prev) => [...prev, trip]);
+  }
+
+  function removeTrip(id) {
+    setTrips((prev) => prev.filter((trip) => trip.id !== id));
+  }
+  
   function toggleFavorite(ville){
     setFavorites((prev) => {
       return prev.includes(ville)
@@ -32,6 +49,14 @@ function App() {
                         />
           ))}
         </CommuneGrid>
+
+        <section className="travel">
+          <h2>Carnet de visites</h2>
+          <div className="travel-cols">
+            <TravelForm onAdd={addTrip} />
+            <TravelList trips={trips} onRemove={removeTrip} />
+          </div>
+        </section>
       </main>
     </>
   )

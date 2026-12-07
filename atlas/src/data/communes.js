@@ -10,3 +10,10 @@ export const communes = [
   { code: '33063', nom: 'Bordeaux', departement: 'Gironde', codeDepartement: '33', region: 'Nouvelle-Aquitaine', population: 261804 },
   { code: '59350', nom: 'Lille', departement: 'Nord', codeDepartement: '59', region: 'Hauts-de-France', population: 236710 },
 ]
+
+// Régions de métropole, pour la liste déroulante du carnet
+export const regions = [
+  'Auvergne-Rhône-Alpes', 'Bourgogne-Franche-Comté', 'Bretagne', 'Centre-Val de Loire', 'Corse',
+  'Grand Est', 'Hauts-de-France', 'Île-de-France', 'Normandie', 'Nouvelle-Aquitaine',
+  'Occitanie', 'Pays de la Loire', "Provence-Alpes-Côte d'Azur",
+];

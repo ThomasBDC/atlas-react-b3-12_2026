@@ -1,0 +1,116 @@
+
+/* Carnet de voyage */
+.travel {
+  margin-top: 32px;
+  padding: 24px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.travel h2 {
+  margin: 0 0 16px;
+  color: #0b3c42;
+}
+
+.travel-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.travel-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.travel-form label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.travel-form input[type='text'],
+.travel-form input[type='number'],
+.travel-form select {
+  margin-bottom: 8px;
+  padding: 9px 10px;
+  border: 1px solid #c9d5d7;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.travel-form .check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 12px;
+  font-weight: 400;
+}
+
+.btn {
+  align-self: flex-start;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #0b3c42;
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  background: #9aa7a9;
+  cursor: not-allowed;
+}
+.travel-list h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: #5f6b6d;
+}
+
+.travel-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.travel-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #e3e9ea;
+}
+
+.travel-list li > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.travel-list .meta {
+  color: #5f6b6d;
+}
+
+.travel-list .meta .badge {
+  margin-left: 10px;
+}
+
+.btn-link {
+  border: none;
+  background: none;
+  color: #a63d32;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.card-body h2 {
+  font-size: 20px;
+}
+
+.dep-code {
+  font-size: 30px;
+}
