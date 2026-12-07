@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 import CommuneGrid from './components/CommuneGrid/CommuneGrid';
 import Header from './components/Header/Header';
@@ -11,6 +11,11 @@ import { communes } from './data/communes';
 function App() {
   const [favorites, setFavorites] = useState([]);
   const [trips, setTrips] = useState([]);
+
+  useEffect(() =>{
+    document.title = `Atlas - ${favorites.length} favoris`
+    console.log("effect appelé")
+  }, [favorites])
 
   function toggleFavorite(code) {
     setFavorites((prev) =>
