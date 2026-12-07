@@ -1,0 +1,21 @@
+.header {
+  padding: 24px;
+  background: #0b3c42;
+  color: white;
+  text-align: center;
+}
+
+.header h1 {
+  color: white;
+}
+
+.header p {
+  margin: 0;
+  opacity: 0.8;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}

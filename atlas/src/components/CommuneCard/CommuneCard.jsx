@@ -1,0 +1,19 @@
+import './CommuneCard.css';
+
+function CommuneCard({ nom, departement, codeDepartement, region, population }) {
+  return (
+    <article className="card">
+      <div className="card-dep">
+        <span className="dep-code">{codeDepartement}</span>
+        <span>{departement}</span>
+      </div>
+      <div className="card-body">
+        <h2>{nom}</h2>
+        <p>{population.toLocaleString('fr-FR')} habitants</p>
+        <span className="badge">{region}</span>
+      </div>
+    </article>
+  );
+}
+
+export default CommuneCard;
