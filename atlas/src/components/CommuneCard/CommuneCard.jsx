@@ -1,7 +1,7 @@
 import './CommuneCard.css';
-import { useState } from 'react';
+import { Link } from 'react-router';
 
-function CommuneCard({ nom, departement, codeDepartement, region, population, isFavorite, onToggleFavorite, visitYears = [] }) {
+function CommuneCard({ code, nom, departement, codeDepartement, region, population, isFavorite, onToggleFavorite, visitYears = [] }) {
 
   return (
     <article className="card">
@@ -17,7 +17,9 @@ function CommuneCard({ nom, departement, codeDepartement, region, population, is
         {isFavorite ? '★' : '☆'}
       </button>
       <div className="card-body">
-        <h2>{nom}</h2>
+        <h2>
+          <Link to={`/communes/${code}`} className="card-link">{nom}</Link>
+        </h2>
         <p>{population.toLocaleString('fr-FR')} habitants</p>
         <span className="badge">{region}</span>
         {visitYears.length > 0 && (

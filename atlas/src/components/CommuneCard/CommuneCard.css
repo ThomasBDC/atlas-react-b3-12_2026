@@ -43,3 +43,38 @@
   font-size: 14px;
   font-weight: 600;
 }
+
+/* Lien vers la page de détail, étendu à toute la carte */
+.card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.card:has(.card-link) {
+  cursor: pointer;
+  transition: box-shadow 0.15s;
+}
+
+.card:has(.card-link):hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+}
+
+.card-link:focus-visible {
+  outline: none;
+}
+
+.card:has(.card-link:focus-visible) {
+  outline: 3px solid #149eca;
+  outline-offset: 2px;
+}
+
+/* Le bouton favori reste cliquable au-dessus du lien */
+.card .fav {
+  z-index: 1;
+}

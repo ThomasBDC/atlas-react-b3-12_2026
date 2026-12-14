@@ -1,24 +1,13 @@
 import { useEffect, useState } from 'react'
+import { Routes, Route, Navigate } from 'react-router'
 import './App.css'
-import CommuneGrid from './components/CommuneGrid/CommuneGrid';
 import Header from './components/Header/Header';
-import TravelForm from './components/Travel/TravelForm/TravelForm';
-import TravelList from './components/Travel/TravelList/TravelList';
-import DepartementSelect from './components/DepartementSelect';
+import CommuneListPage from './pages/CommuneListPage';
+import CommunePage from './pages/CommunePage/CommunePage';
+import NotFoundPage from './pages/NotFoundPage';
+import { API_URL, toCommune } from './api';
 
-const API_URL = 'https://geo.api.gouv.fr';
 const FIELDS = 'nom,code,population,departement,region';
-
-function toCommune(c) {
-  return {
-    code: c.code,
-    nom: c.nom,
-    population: c.population ?? 0,
-    codeDepartement: c.departement.code,
-    departement: c.departement.nom,
-    region: c.region.nom,
-  };
-}
 
 // Minuscules et sans accents, pour que « meen » trouve « Saint-Méen ».
 function normaliser(texte) {
@@ -96,31 +85,34 @@ function App() {
       <Header titre="Atlas des communes"
       sousTitre={`Population cumulée des favoris : ${favoritePopulation.toLocaleString('fr-FR')} habitants`}
       countFavorites={favorites.length} />
-      <main>
-        <DepartementSelect value={codeDepartement} onChange={handleDepartementChange} />
-        <input
-          type="search"
-          placeholder="Rechercher une commune"
-          aria-label="Rechercher une commune"
-          value={recherche}
-          onChange={(e) => setRecherche(e.target.value)}
-        />
-        <CommuneGrid
-          communes={communesVisibles}
-          isLoading={isLoading}
-          error={error}
-          favorites={favorites}
-          onToggleFavorite={toggleFavorite}
-          trips={trips} />
-
-        <section className="travel">
-          <h2>Carnet de visites</h2>
-          <div className="travel-cols">
-            <TravelForm communes={communes} onAdd={addTrip} />
-            <TravelList trips={trips} onRemove={removeTrip} />
-          </div>
-        </section>
-      </main>
+      <Routes>
+        <Route path="/" element={<Navigate to="/communes" replace />} />
+        <Route path="/communes">
+          <Route index element={
+            <CommuneListPage
+              codeDepartement={codeDepartement}
+              onDepartementChange={handleDepartementChange}
+              recherche={recherche}
+              onRechercheChange={setRecherche}
+              communes={communes}
+              communesVisibles={communesVisibles}
+              isLoading={isLoading}
+              error={error}
+              favorites={favorites}
+              onToggleFavorite={toggleFavorite}
+              trips={trips}
+              onAddTrip={addTrip}
+              onRemoveTrip={removeTrip} />
+          } />
+          <Route path=":code" element={
+            <CommunePage
+              favorites={favorites}
+              onToggleFavorite={toggleFavorite}
+              trips={trips} />
+          } />
+        </Route>
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
     </>
   )
 }

@@ -11,7 +11,7 @@ function CommuneGrid({ communes, isLoading, error, favorites, onToggleFavorite, 
             {communes.map((commune) => (
             <CommuneCard
               key={commune.code}
-              nom={commune.nom} departement={commune.departement} codeDepartement={commune.codeDepartement}
+              code={commune.code} nom={commune.nom} departement={commune.departement} codeDepartement={commune.codeDepartement}
                         region={commune.region} population={commune.population}
                         isFavorite={favorites.some((f) => f.code === commune.code)}
                         onToggleFavorite={() => {onToggleFavorite(commune)}}

@@ -1,0 +1,36 @@
+.back {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: #0b3c42;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back:hover {
+  text-decoration: underline;
+}
+
+.commune-detail .card-body h2 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 10px 24px;
+  margin: 24px 0 0;
+}
+
+.facts dt {
+  color: #5f6b6d;
+  font-weight: 600;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.facts a {
+  color: #0b3c42;
+}
