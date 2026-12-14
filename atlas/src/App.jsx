@@ -20,6 +20,11 @@ function toCommune(c) {
   };
 }
 
+// Minuscules et sans accents, pour que « meen » trouve « Saint-Méen ».
+function normaliser(texte) {
+  return texte.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+}
+
 function App() {
   const [favorites, setFavorites] = useState([]);
   const [trips, setTrips] = useState([]);
@@ -27,6 +32,12 @@ function App() {
   const [communes, setCommunes] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [recherche, setRecherche] = useState('');
+
+  const terme = normaliser(recherche.trim());
+  const communesVisibles = communes.filter((c) =>
+    normaliser(c.nom).includes(terme)
+  );
 
   useEffect(() =>{
     document.title = `Atlas - ${favorites.length} favoris`
@@ -67,6 +78,11 @@ function App() {
     );
   }
 
+  function handleDepartementChange(code) {
+    setCodeDepartement(code);
+    setRecherche('');
+  }
+
   function addTrip(trip) {
     setTrips((prev) => [...prev, trip]);
   }
@@ -81,9 +97,16 @@ function App() {
       sousTitre={`Population cumulée des favoris : ${favoritePopulation.toLocaleString('fr-FR')} habitants`}
       countFavorites={favorites.length} />
       <main>
-        <DepartementSelect value={codeDepartement} onChange={setCodeDepartement} />
+        <DepartementSelect value={codeDepartement} onChange={handleDepartementChange} />
+        <input
+          type="search"
+          placeholder="Rechercher une commune"
+          aria-label="Rechercher une commune"
+          value={recherche}
+          onChange={(e) => setRecherche(e.target.value)}
+        />
         <CommuneGrid
-          communes={communes}
+          communes={communesVisibles}
           isLoading={isLoading}
           error={error}
           favorites={favorites}
