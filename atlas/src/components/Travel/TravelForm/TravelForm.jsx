@@ -1,9 +1,8 @@
 import { useState } from 'react';
-import { communes } from '../../../data/communes';
 
 const EMPTY_FORM = { communeCode: '', year: new Date().getFullYear(), again: false };
 
-function TravelForm({ onAdd }) {
+function TravelForm({ communes, onAdd }) {
   // Un seul state objet pour tout le formulaire
   const [form, setForm] = useState(EMPTY_FORM);
 
@@ -14,9 +13,13 @@ function TravelForm({ onAdd }) {
 
   function handleSubmit(event) {
     event.preventDefault(); // pas de rechargement de la page
+    const commune = communes.find((c) => c.code === form.communeCode);
     onAdd({
       id: crypto.randomUUID(),
       communeCode: form.communeCode, // lien vers la commune affichée
+      // nom et région gardés dans le voyage : la liste change avec le département
+      nom: commune.nom,
+      region: commune.region,
       year: Number(form.year), // un input renvoie toujours une chaîne
       again: form.again,
     });

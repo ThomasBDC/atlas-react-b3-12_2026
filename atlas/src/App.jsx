@@ -2,31 +2,68 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import CommuneGrid from './components/CommuneGrid/CommuneGrid';
 import Header from './components/Header/Header';
-import CommuneCard from './components/CommuneCard/CommuneCard';
 import TravelForm from './components/Travel/TravelForm/TravelForm';
 import TravelList from './components/Travel/TravelList/TravelList';
-import { communes } from './data/communes';
+import DepartementSelect from './components/DepartementSelect';
 
+const API_URL = 'https://geo.api.gouv.fr';
+const FIELDS = 'nom,code,population,departement,region';
+
+function toCommune(c) {
+  return {
+    code: c.code,
+    nom: c.nom,
+    population: c.population ?? 0,
+    codeDepartement: c.departement.code,
+    departement: c.departement.nom,
+    region: c.region.nom,
+  };
+}
 
 function App() {
   const [favorites, setFavorites] = useState([]);
   const [trips, setTrips] = useState([]);
-  const [stats, setStats] = useState({ population: 0 });
-  const favoriteCommunes = communes.filter(c => favorites.includes(c.code));
+  const [codeDepartement, setCodeDepartement] = useState('35');
+  const [communes, setCommunes] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() =>{
     document.title = `Atlas - ${favorites.length} favoris`
-    console.log("effect appelé")
   }, [favorites])
 
+  useEffect(() => {
+    let ignore = false;
+    async function loadCommunes() {
+      try {
+        setIsLoading(true);
+        setError(null);
+        const response = await fetch(`${API_URL}/departements/${codeDepartement}/communes?fields=${FIELDS}`);
+        if (!response.ok) {
+          throw new Error(`Le serveur a répondu ${response.status}`);
+        }
+        const data = await response.json();
+        if (!ignore) setCommunes(data.map(toCommune));
+      } catch (err) {
+        if (!ignore) setError(err.message);
+      } finally {
+        if (!ignore) setIsLoading(false);
+      }
+    }
+    loadCommunes();
+    return () => { ignore = true; };
+  }, [codeDepartement]);
+
   let favoritePopulation = 0;
-  favoriteCommunes.forEach(c => {
+  favorites.forEach(c => {
     favoritePopulation += c.population;
   });
 
-  function toggleFavorite(code) {
+  function toggleFavorite(commune) {
     setFavorites((prev) =>
-      prev.includes(code) ? prev.filter((c) => c !== code) : [...prev, code]
+      prev.some((c) => c.code === commune.code)
+        ? prev.filter((c) => c.code !== commune.code)
+        : [...prev, commune]
     );
   }
 
@@ -37,38 +74,26 @@ function App() {
   function removeTrip(id) {
     setTrips((prev) => prev.filter((trip) => trip.id !== id));
   }
-  
-  function toggleFavorite(ville){
-    setFavorites((prev) => {
-      return prev.includes(ville)
-        ? prev.filter((v) => v !== ville)//élément présent ? -> on l'enlève
-        : [...prev, ville]//élément absent ? -> On l'ajoute
-    });
-  }
 
   return (
     <>
-      <Header titre="Atlas des communes" 
+      <Header titre="Atlas des communes"
       sousTitre={`Population cumulée des favoris : ${favoritePopulation.toLocaleString('fr-FR')} habitants`}
       countFavorites={favorites.length} />
       <main>
-        <CommuneGrid>
-          {communes.map((commune) => (
-            <CommuneCard 
-              key={commune.code}
-              nom={commune.nom} departement={commune.departement} codeDepartement={commune.codeDepartement}
-                        region={commune.region} population={commune.population}
-                        isFavorite={favorites.includes(commune.code)}
-                        onToggleFavorite={() => {toggleFavorite(commune.code)}}
-                        visitYears={trips.filter((t) => t.communeCode === commune.code).map((t) => t.year)}
-                        />
-          ))}
-        </CommuneGrid>
+        <DepartementSelect value={codeDepartement} onChange={setCodeDepartement} />
+        <CommuneGrid
+          communes={communes}
+          isLoading={isLoading}
+          error={error}
+          favorites={favorites}
+          onToggleFavorite={toggleFavorite}
+          trips={trips} />
 
         <section className="travel">
           <h2>Carnet de visites</h2>
           <div className="travel-cols">
-            <TravelForm onAdd={addTrip} />
+            <TravelForm communes={communes} onAdd={addTrip} />
             <TravelList trips={trips} onRemove={removeTrip} />
           </div>
         </section>
